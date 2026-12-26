@@ -411,18 +411,19 @@
         const el = $("#v-quiz");
         busy = false;
         if (at < 0 || at >= NQ) {
-            el.innerHTML = `<div class="poster"><div class="l"><svg viewBox="0 0 80 110" aria-hidden="true"><path d="M8 18h64c0 26-14 38-32 38S8 44 8 18zM40 56v46M22 103h36" stroke="#e5bb74" stroke-width="3"/><path d="M11 32h58c-4 16-15 22-29 22S15 48 11 32z" fill="#e5bb74"/><g fill="#e5bb74"><circle cx="34" cy="8" r="3"/><circle cx="48" cy="5" r="2.500"/><circle cx="42" cy="13" r="2"/></g></svg><p class="nm">Boomer rich</p></div><div class="r"><svg viewBox="0 0 110 110" aria-hidden="true"><path d="M3 52h104" stroke="#1f2937" stroke-width="5"/><path d="M18 24v56M92 24v56" stroke="#1f2937" stroke-width="11"/><path d="M32 34v36M78 34v36" stroke="#1f2937" stroke-width="8"/></svg><p class="nm">or new rich?</p></div><div class="ask"><h1>Are you rich?</h1></div></div><p class="sub">16 quick choices. See your style, your stage and your next step.</p><button class="start" id="go">Start</button>`;
+            el.innerHTML = `<section class="card hello"><h1>Are you rich?</h1><div class="pair"><div class="panel"><svg viewBox="0 0 110 110" aria-hidden="true"><path d="M23 18h64c0 26-14 38-32 38S23 44 23 18zM55 56v46M37 103h36" stroke-width="3"/><path class="a" stroke="none" d="M26 32h58c-4 16-15 22-29 22S30 48 26 32z"/></svg>Boomer rich</div><div class="panel"><svg viewBox="0 0 110 110" aria-hidden="true"><path d="M3 60h104" stroke-width="5"/><path d="M18 32v56M92 32v56" stroke-width="11"/><path d="M32 42v36M78 42v36" stroke-width="8"/></svg>or new rich?</div></div><p>16 quick choices. See your style, your stage and your next step.</p><button class="pri" id="go">Start</button></section>`;
             return;
         }
         const dots = `<div class="dots" aria-hidden="true">${ans.map((v, i) => `<i class="${i <= at ? "on" : ""}"></i>`).join("")}</div>`,
             head = (h) =>
-                `<div class="qh">${dots}<p>${at < LIFE ? "How you live" : at < OWN ? "What you would own" : at < LAST ? "What if" : "Last one"}, ${at + 1} of ${NQ}</p><h2 tabindex="-1">${h}</h2></div>`,
-            foot = (x) => `<div class="qf"><button class="txt" id="bk">Back</button>${x}</div>`;
+                `${dots}<p class="src">${at < LIFE ? "How you live" : at < OWN ? "What you would own" : at < LAST ? "What if" : "Last one"}, ${at + 1} of ${NQ}</p><h2 tabindex="-1">${h}</h2>`,
+            foot = (x) => `<div class="acts"><button id="bk">Back</button>${x}</div></section>`;
         if (at < LAST) {
             const q = R[at],
                 c = [0, 1];
             if (q[4]) c.reverse();
             el.innerHTML =
+                '<section class="card ask">' +
                 head(q[0]) +
                 `<div class="duel">${c
                     .map((k) => {
@@ -430,11 +431,12 @@
                         return `<button data-c="${k}" id="c${k}" class="${ans[at] === k ? "was" : ""}"><svg viewBox="0 0 96 96" aria-hidden="true">${I[y[2]]}</svg><span><b>${y[0]}</b>${y[1] ? `<br><small>${y[1]}</small>` : ""}</span></button>`;
                     })
                     .join("")}</div>` +
-                foot(`<button class="txt" data-c="0.5" id="cs">I can't choose</button>`);
+                foot(`<button data-c="0.5" id="cs">I can't choose</button>`);
         } else
             el.innerHTML =
+                '<section class="card ask">' +
                 head("How much do you have saved or invested?") +
-                `<div class="four"><p style="color:var(--cream);text-align:center">Leave out the home you live in.</p>${RW.map((x, i) => `<button data-c="${i}" id="w${i}" class="${ans[LAST] === i ? "was" : ""}">${x}</button>`).join("")}</div>` +
+                `<p>Leave out the home you live in.</p><div class="four">${RW.map((x, i) => `<button data-c="${i}" id="w${i}" class="${ans[LAST] === i ? "was" : ""}">${x}</button>`).join("")}</div>` +
                 foot("");
         if (focus) $("#v-quiz h2").focus({ preventScroll: true });
     };
@@ -528,16 +530,16 @@
             miss = [0, 1, 2].filter((i) => ans[OWN + i] < 1),
             kept = 3 - miss.length;
         const lab = (v, s, h) =>
-            `<text x="${X(v) + (v > 0.7 ? 12 : v < 0.3 ? -12 : 0)}" y="${h}" text-anchor="${v > 0.7 ? "end" : v < 0.3 ? "start" : "middle"}" fill="#1f2937" stroke="#fff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">${s}</text>`;
+            `<text x="${X(v) + (v > 0.7 ? 12 : v < 0.3 ? -12 : 0)}" y="${h}" text-anchor="${v > 0.7 ? "end" : v < 0.3 ? "start" : "middle"}" class="tag">${s}</text>`;
         $("#res").innerHTML =
-            `<section class="band rt"><div class="rg"><div><p>Your style, on any budget</p><h2 tabindex="-1">${k[0]}</h2><p class="big">${k[1]}</p><div class="two"><p><b>${pct(x)}</b>new in how you live</p><p><b>${pct(y)}</b>${real() ? "new in what you own, from your portfolio" : "new in what you would own, from your quiz picks"}</p></div>
+            `<section class="card"><div class="split"><div><p>Your style, on any budget</p><h2 tabindex="-1">${k[0]}</h2><p>${k[1]}</p><div class="stats"><p><b>${pct(x)}</b>new in how you live</p><p><b>${pct(y)}</b>${real() ? "new in what you own, from your portfolio" : "new in what you would own, from your quiz picks"}</p></div>
  <div class="acts"><a class="pri" href="#moves">See my moves</a><a href="#shares">${real() ? "Rebalance" : "Use my real portfolio"}</a><button id="copy">Copy result</button><button id="again">Retake</button></div></div>
- <svg id="map" viewBox="0 0 360 356" role="img" aria-label="Map: ${pct(x)} new in how you live, ${pct(y)} new in what you own"><rect x="44" y="16" width="150" height="150" fill="#94a3b8"/><rect x="194" y="16" width="150" height="150" fill="#fff"/><rect x="44" y="166" width="150" height="150" fill="#334155"/><rect x="194" y="166" width="150" height="150" fill="#cbd5e1"/>
- <g style="font-size:13px"><text x="54" y="36" fill="#0f172a" style="font-size:13px">Old life, new money</text><text x="334" y="36" text-anchor="end" fill="#1f2937" style="font-size:13px">New rich</text><text x="54" y="306" fill="#f3f4f6" style="font-size:13px">Boomer rich</text><text x="334" y="306" text-anchor="end" fill="#0f172a" style="font-size:13px">New life, old money</text></g>
- <text x="194" y="344" text-anchor="middle" fill="#f3f4f6">How you live →</text><text transform="translate(26 166) rotate(-90)" text-anchor="middle" fill="#f3f4f6">What you own →</text>
- ${mvg ? `<path d="M${X(x)} ${Y(y)}L${X(x2)} ${Y(y2)}" stroke="#1f2937" stroke-width="3" stroke-dasharray="2 6" stroke-linecap="round"/><circle cx="${X(x2)}" cy="${Y(y2)}" r="9" fill="#fff" stroke="#1f2937" stroke-width="3"/>` : ""}<circle cx="${X(x)}" cy="${Y(y)}" r="11" fill="#38bdf8" stroke="#1f2937" stroke-width="3"/>${lab(x, "You", Y(y) - 18)}${mvg ? lab(x2, "After your moves", Y(y2) + (y2 > y + 0.1 ? -18 : 27)) : ""}</svg></div></section>
- <section class="band rich"><div><h2>Are you rich? ${w[0]}</h2><p>${w[1]}</p><p style="margin-top:12px">${ans[LAST] === 3 ? `<a href="${GUIDE}exit.md" target="_blank" rel="noopener noreferrer">Read what to do after $1 million</a>` : `<a href="${calcLink(w[2], w[3], w[4])}">Try ${usd(w[2])} plus ${usd(w[3])} a month in the calculator</a>`}</p></div>
- <div><h2>Would you keep a sudden million? ${["Probably not", "At risk", "Likely", "Very likely"][kept]}</h2><p>${kept} of 3 safe choices.</p>${miss.length ? `<ul>${miss.map((i) => `<li>${STAY[i]}</li>`).join("")}</ul>` : "<p>You would wait, keep quiet and spread the money. That is how windfalls survive.</p>"}<p style="margin-top:12px"><a href="#windfall">Plan a lump sum of any size</a></p></div></section>`;
+ <svg id="map" viewBox="0 0 360 356" role="img" aria-label="Map: ${pct(x)} new in how you live, ${pct(y)} new in what you own"><rect class="${x < 0.5 && y >= 0.5 ? "on" : ""}" x="44" y="16" width="146" height="146" rx="8"/><rect class="${x >= 0.5 && y >= 0.5 ? "on" : ""}" x="198" y="16" width="146" height="146" rx="8"/><rect class="${x < 0.5 && y < 0.5 ? "on" : ""}" x="44" y="170" width="146" height="146" rx="8"/><rect class="${x >= 0.5 && y < 0.5 ? "on" : ""}" x="198" y="170" width="146" height="146" rx="8"/>
+ <text x="56" y="38">Old life, new money</text><text x="332" y="38" text-anchor="end">New rich</text><text x="56" y="304">Boomer rich</text><text x="332" y="304" text-anchor="end">New life, old money</text>
+ <text x="194" y="342" text-anchor="middle">How you live →</text><text transform="translate(28 166) rotate(-90)" text-anchor="middle">What you own →</text>
+ ${mvg ? `<path d="M${X(x)} ${Y(y)}L${X(x2)} ${Y(y2)}" class="to"/><circle class="to" cx="${X(x2)}" cy="${Y(y2)}" r="9"/>` : ""}<circle cx="${X(x)}" cy="${Y(y)}" r="11" class="you"/>${lab(x, "You", Y(y) - 18)}${mvg ? lab(x2, "After your moves", Y(y2) + (y2 > y + 0.1 ? -18 : 27)) : ""}</svg></div></section>
+ <section class="card split"><div><h3>Are you rich? ${w[0]}</h3><p>${w[1]}</p><p>${ans[LAST] === 3 ? `<a href="${GUIDE}exit.md" target="_blank" rel="noopener noreferrer">Read what to do after $1 million</a>` : `<a href="${calcLink(w[2], w[3], w[4])}">Try ${usd(w[2])} plus ${usd(w[3])} a month in the calculator</a>`}</p></div>
+ <div><h3>Would you keep a sudden million? ${["Probably not", "At risk", "Likely", "Very likely"][kept]}</h3><p>${kept} of 3 safe choices.</p>${miss.length ? `<ul>${miss.map((i) => `<li>${STAY[i]}</li>`).join("")}</ul>` : "<p>You would wait, keep quiet and spread the money. That is how windfalls survive.</p>"}<p><a href="#windfall">Plan a lump sum of any size</a></p></div></section>`;
         $("#mvlead").textContent = open.length
             ? `These are the ${open.length > 1 ? open.length + " areas" : "one area"} where you did not pick the new side. Tick two or three to try, not all of them. The map above moves as you tick.`
             : "You picked the new side every time in how you live. Nothing to change here. Check your portfolio next.";
@@ -547,7 +549,7 @@
                 const s = R[i][3],
                     m = M.find((z) => z[0] === s);
                 return `<div class="mv"><button class="tk" id="tk${i}" data-m="${i}" aria-pressed="${mvd.includes(i)}" aria-label="Try this move: ${S[s][2]}">${mvd.includes(i) ? "✓" : ""}</button><div><h3><em>${S[s][1]}</em> → ${S[s][2]}</h3><p><b>This week:</b> ${D[s][2][0]}</p>
- <details data-i="${i}"${was.includes("" + i) ? " open" : ""}><summary>Why, and how</summary><p>${D[s][0]}</p><ol>${D[s][2].map((z) => `<li>${z}</li>`).join("")}</ol>${s === 1 ? `<p><b>Careful:</b> ${S[1][5]}</p>` : ""}<p><b>Trap:</b> ${D[s][3]}</p><p><b>Done when:</b> ${S[s][4]}</p>${T[s] ? `<div class="co"><div><b>Boomer rich, per the posts</b>${T[s][0]}</div><div><b>New rich, per the posts</b>${T[s][1]}</div></div>` : ""}${m ? `<div class="co"><div><b>Companies, old side</b>${m[2] ? names(m[2]) : "None listed in the source."}</div><div><b>Companies, new side</b>${names(m[4])}</div><p class="bold">Bold: main business. Others: a smaller line, or sold to everyone.</p></div>` : ""}</details></div></div>`;
+ <details data-i="${i}"${was.includes("" + i) ? " open" : ""}><summary>Why, and how</summary><p>${D[s][0]}</p><ol>${D[s][2].map((z) => `<li>${z}</li>`).join("")}</ol>${s === 1 ? `<p><b>Careful:</b> ${S[1][5]}</p>` : ""}<p><b>Trap:</b> ${D[s][3]}</p><p><b>Done when:</b> ${S[s][4]}</p>${T[s] ? `<div class="tiles"><div><b>Boomer rich, per the posts</b>${T[s][0]}</div><div><b>New rich, per the posts</b>${T[s][1]}</div></div>` : ""}${m ? `<div class="tiles"><div><b>Companies, old side</b>${m[2] ? names(m[2]) : "None listed in the source."}</div><div><b>Companies, new side</b>${names(m[4])}</div></div><p class="src">Bold: main business. Others: a smaller line, or sold to everyone.</p>` : ""}</details></div></div>`;
             })
             .join("");
     };
@@ -698,18 +700,18 @@
         ];
         $("#wm").innerHTML = P.map((x) => `<i style="--f:${wn.a ? (x[1] / wn.a) * 100 : 0}%;--k:${x[2]}"></i>`).join("");
         $("#wl").innerHTML =
-            P.map((x) => `<span style="--k:${x[2]}"><b style="font-size:clamp(15px,2.2vw,21px)">${num(x[1])}</b>${x[0]}</span>`).join("") +
+            P.map((x) => `<span style="--k:${x[2]}"><b>${num(x[1])}</b>${x[0]}</span>`).join("") +
             (wn.t + wn.d + wn.s / 2 > wn.a
-                ? `<p style="grid-column:1/-1">The money does not cover everything. It was used in this order.</p>`
+                ? `<p class="src">The money does not cover everything. It was used in this order.</p>`
                 : "");
         const start = toStep(inv, 1000, CALC_MAX),
             month = toStep(wn.m, 100, 10000);
         $("#wn").innerHTML =
             inv >= 1e6
-                ? `<a href="${GUIDE}exit.md" target="_blank" rel="noopener noreferrer"><b>You are already there</b><small>This is past the site's $1 million target.</small><span>What to do after $1 million</span></a>`
+                ? `<a class="panel" href="${GUIDE}exit.md" target="_blank" rel="noopener noreferrer"><b>You are already there</b><small>This is past the site's $1 million target.</small><span>What to do after $1 million</span></a>`
                 : MIXES.map((x) => {
                       const y = yearsToMillion(start, month, x.rate);
-                      return `<a href="${calcLink(start, month, Math.max(10, y), x.params)}"><b>${y >= 100 ? "Not in 100 years" : `${y} ${y === 1 ? "year" : "years"}`}</b>${x.name}<small>${x.note}</small><span>Open in the calculator</span></a>`;
+                      return `<a class="panel" href="${calcLink(start, month, Math.max(10, y), x.params)}"><b>${y >= 100 ? "Not in 100 years" : `${y} ${y === 1 ? "year" : "years"}`}</b>${x.name}<small>${x.note}</small><span>Open in the calculator</span></a>`;
                   }).join("");
         $("#wq").textContent =
             inv >= 1e6
@@ -778,7 +780,7 @@
     $("#pre").innerHTML = P.map((p, i) => `<button id="p${i}" data-p="${i}">${p[0]}</button>`).join("");
     $("#qs").innerHTML = Q.map(
         (q, i) =>
-            `<div class="q" role="group" aria-label="${q}"><span>${q}</span><span class="yn"><button id="q${i}y" data-q="${i}" data-v="1">Yes</button><button id="q${i}n" data-q="${i}" data-v="0">No</button></span></div>`,
+            `<div class="row" role="group" aria-label="${q}"><span>${q}</span><span class="yn"><button id="q${i}y" data-q="${i}" data-v="1">Yes</button><button id="q${i}n" data-q="${i}" data-v="0">No</button></span></div>`,
     ).join("");
     const draw = () => {
         document.querySelectorAll("[data-q]").forEach((b) => b.setAttribute("aria-pressed", a[b.dataset.q] == b.dataset.v));
@@ -789,7 +791,7 @@
             ? "Budget it as fun, not investment: " + why.join(", ") + "."
             : "Wanted without an audience, adds capacity, no upkeep.";
     };
-    $(".filter").addEventListener("click", (e) => {
+    $("#check").addEventListener("click", (e) => {
         const d = e.target.dataset;
         if (d.p) a = [...P[d.p][1]];
         else if (d.q) a[d.q] = +d.v;
@@ -939,7 +941,7 @@
             const own = pf.h
                 .filter(([n, v]) => v && !REST.includes(n) && (NAMED[n] ?? READ[n] ?? 4) === i)
                 .map(([n]) => n + (n in READ ? "*" : ""));
-            return `<div class="bk"><div><h3>${x[0]}</h3><p>${x[1]}</p>${own.length ? `<p class="own">You own: ${own.join(", ")}</p>` : ""}</div><div>${[
+            return `<div class="split"><div><h3>${x[0]}</h3><p>${x[1]}</p>${own.length ? `<p>You own: ${own.join(", ")}</p>` : ""}</div><div>${[
                 ["S&amp;P 500", x[2], "light-dark(#9ca3af,#6b7280)"],
                 ["You, now", now[i], "light-dark(#4f46e5,#818cf8)"],
                 ["You, after", aft[i], "#10b981"],
@@ -957,7 +959,7 @@
             ["After your move", aft],
         ]
             .map((y) => `<p><b>${L(y[1]) ? "−" : ""}${f1(L(y[1]))}</b>${y[0]}</p>`)
-            .join("") + (p.noNew ? "<p style=\"grid-column:1/-1\">The money you move is counted as flat until you add a new-side company.</p>" : "");
+            .join("") + (p.noNew ? "<p class=\"src\">The money you move is counted as flat until you add a new-side company.</p>" : "");
     };
     const calc = () => {
         const p = plan();
@@ -978,15 +980,15 @@
             ? ch
                   .map(
                       ([n, b, v]) =>
-                          `<div><span>${n || "New-side companies you choose"}<small>${fmt(b)} → ${fmt(v)}</small></span><b class="${v > b ? "up" : "dn"}">${v > b ? "Buy +" : "Sell −"}${fmt(Math.abs(v - b))}</b></div>`,
+                          `<div class="row"><span>${n || "New-side companies you choose"}<small>${fmt(b)} → ${fmt(v)}</small></span><b>${v > b ? "Buy +" : "Sell −"}${fmt(Math.abs(v - b))}</b></div>`,
                   )
                   .join("")
-            : `<div><span>${!p.tot ? "Add a holding to start." : !p.old ? "You own nothing on the old side, so there is nothing to move." : "No changes at 0%."}</span></div>`;
+            : `<div class="row"><span>${!p.tot ? "Add a holding to start." : !p.old ? "You own nothing on the old side, so there is nothing to move." : "No changes at 0%."}</span></div>`;
         const notes = [];
         const co = [...p.a].reduce((x, [n, v]) => x + (REST.includes(n) ? 0 : v), 0);
         if (p.tot && co / p.tot > 0.005)
             notes.push(
-                `Single companies are ${pc(co, p.tot)} of the portfolio after the move. This site's <a href="https://github.com/sliday/100K-1M-in-10Y/blob/main/chapters/stocks.md" target="_blank" rel="noopener noreferrer" style="color:var(--go)">guide</a> favours index funds and keeps single shares to 5% to 10%.`,
+                `Single companies are ${pc(co, p.tot)} of the portfolio after the move. This site's <a href="https://github.com/sliday/100K-1M-in-10Y/blob/main/chapters/stocks.md" target="_blank" rel="noopener noreferrer">guide</a> favours index funds and keeps single shares to 5% to 10%.`,
             );
         if (p.noNew) notes.push("You own no new-side companies yet. Add one above to see how the money splits.");
         const big = [...p.a].filter(([n, v]) => n && SIDE[n] !== 3 && p.tot && v / p.tot > 0.1);
@@ -1007,7 +1009,7 @@
         $("#holds").innerHTML = pf.h
             .map(
                 ([n, v], i) =>
-                    `<div class="hold"><label for="h${i}">${n}<small>${SN[SIDE[n]]}${SIDE[n] === 3 || SIDE[n] === 1 ? "" : " · " + THEME[n]}</small></label><input id="h${i}" data-h="${i}" type="number" inputmode="decimal" min="0" value="${v || ""}" placeholder="Amount"><button data-x="${i}" aria-label="Remove ${n}">✕</button></div>`,
+                    `<div class="row"><label for="h${i}">${n}<small>${SN[SIDE[n]]}${SIDE[n] === 3 || SIDE[n] === 1 ? "" : " · " + THEME[n]}</small></label><input id="h${i}" data-h="${i}" type="number" inputmode="decimal" min="0" value="${v || ""}" placeholder="Amount"><button data-x="${i}" aria-label="Remove ${n}">✕</button></div>`,
             )
             .join("");
         const have = new Set(pf.h.map((y) => y[0])),
