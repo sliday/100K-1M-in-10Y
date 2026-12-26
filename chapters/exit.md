@@ -23,6 +23,8 @@ You spent years investing and steadily growing your wealth, following a plan to 
 
 ## 2. Managing the Money: A Bogleheads-Inspired Windfall Approach
 
+*Received the money all at once, before reaching $1M? Start with the [Windfall Plan](windfall.md).*
+
 ### 2.1 Park It Safely First
 - **Temporary Hold**: Keep the funds in a high-yield savings account, Treasury bills, or money market fund for a few months. This “cool-off” period prevents hasty decisions.
 - **Mental Clarity**: Stepping back from investing mode allows you to see if you really want to stay out of the markets, or partially reinvest in a simpler strategy later.
