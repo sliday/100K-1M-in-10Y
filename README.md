@@ -108,6 +108,10 @@ Each component has detailed implementation:
 - [Fixed Income](https://github.com/sliday/100K-1M-in-10Y/blob/main/chapters/fixed_income.md) - Stability
 - [DeFi Yield](https://github.com/sliday/100K-1M-in-10Y/blob/main/chapters/defi.md) - Extra returns
 
+Starting with a lump sum? Read the [Windfall Plan](https://github.com/sliday/100K-1M-in-10Y/blob/main/chapters/windfall.md) first, or use the [windfall planner](https://100k1m.com/rich.html#windfall) to see how much of it is really yours to invest.
+
+Not sure what kind of rich you are aiming for? [Take the quiz](https://100k1m.com/rich.html).
+
 ### 3. Risk Management Framework
 Protection is priority:
 - Position limits (max 20% per asset)

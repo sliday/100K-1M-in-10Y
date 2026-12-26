@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <!-- No inline scripts and no third-party requests on this page, so the policy is stricter than index.html. -->
+        <meta
+            http-equiv="Content-Security-Policy"
+            content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'"
+        />
+        <title>Are you rich? Quiz and windfall planner | 100K to 1M in 10Y</title>
+        <meta
+            name="description"
+            content="Boomer rich or new rich? A 16-choice quiz about money style, plus a planner for a bonus, inheritance or other lump sum that feeds straight into the 100K to 1M calculator. Educational only, not financial advice."
+        />
+        <link rel="canonical" href="https://100k1m.com/rich.html" />
+        <meta name="theme-color" content="#0ea5e9" />
+        <meta name="color-scheme" content="light dark" />
+        <link
+            rel="icon"
+            href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%93%88%3C/text%3E%3C/svg%3E"
+        />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://100k1m.com/rich.html" />
+        <meta property="og:title" content="Are you rich? Boomer rich or new rich?" />
+        <meta property="og:description" content="16 quick choices. See your style, your stage and your next step." />
+        <meta name="twitter:card" content="summary" />
+        <link rel="stylesheet" href="assets/rich.css" />
+    </head>
+    <body>
+        <header>
+            <a href="index.html">← 100K → 1M calculator</a>
+            <nav aria-label="Sections">
+                <a href="#quiz" id="t-quiz">Quiz</a><a href="#windfall" id="t-windfall">Windfall</a><a href="#shares" id="t-shares">Shares</a
+                ><a href="#buying" id="t-buying">Buying</a>
+            </nav>
+        </header>
+        <main>
+            <div class="view" id="v-quiz"></div>
+
+            <div class="view" id="v-result" hidden>
+                <div id="res"></div>
+                <section class="card" id="moves">
+                    <h2>Your moves</h2>
+                    <p class="lead" id="mvlead"></p>
+                    <div id="mvs"></div>
+                </section>
+                <section class="card">
+                    <details>
+                        <summary>Four ways this goes wrong</summary>
+                        <ul class="split">
+                            <li>
+                                <h3>Signal swap</h3>
+                                <span class="swap"><em>Wine cellar</em> → cold plunge</span
+                                ><span class="swap"><em>Rolex</em> → WHOOP</span>Same status game, new props.
+                            </li>
+                            <li>
+                                <h3>Optimization addiction</h3>
+                                Tracking replaces living. If a metric changes no decision for a month, stop collecting it.
+                            </li>
+                            <li>
+                                <h3>Purge error</h3>
+                                Heritage, craft and long dinners have real value. Drop the performance, keep the substance.
+                            </li>
+                            <li>
+                                <h3>Tool-first</h3>
+                                Sauna bought before sleep, alcohol and training are fixed. Free habits come first, equipment second.
+                            </li>
+                        </ul>
+                    </details>
+                    <details>
+                        <summary>Sources and limits</summary>
+                        <ul>
+                                <li>Treadmill is not the mistake. Treadmill only is. Cardio and strength both matter.</li>
+                                <li>French cuisine is not processed food.</li>
+                                <li>
+                                    Chamonix against Megève is one person's visit to two towns. It is a good story, not a measured trend.
+                                </li>
+                                <li>
+                                    Both profiles are caricatures built on personal observation. Age confounds them: fit at 35 proves little
+                                    about fit at 65.
+                                </li>
+                            </ul>
+                        <p class="src">
+                            Profiles from X posts by @levelsio, @sheldonzhai, @MacroMate8, @naval and @veryayskiy, December 2026. Make or
+                            pay is from a separate @levelsio post that does not mention boomers; counting it as new is a choice made here.
+                            "New" and "old" follow those posts. They are not a health or money ranking. Company map from the @veryayskiy
+                            post: its picks are judgement calls and were not independently checked here. The quiz is a conversation starter,
+                            not a validated psychological test.
+                        </p>
+                    </details>
+                </section>
+            </div>
+
+            <div class="view" id="v-windfall" hidden>
+                <section class="card" id="wcalc">
+                    <h2>Got a lump sum? See what it can do</h2>
+                    <p class="lead">
+                        A bonus, an inheritance, a sold business. Work out how much is really yours to invest, then send that number to the
+                        calculator.
+                    </p>
+                    <div class="split">
+                        <div>
+                            <div class="row">
+                                <label for="wa">Money coming in</label><input id="wa" type="number" inputmode="decimal" min="0" />
+                            </div>
+                            <div class="row">
+                                <label for="wt">Tax due on it</label><input id="wt" type="number" inputmode="decimal" min="0" />
+                            </div>
+                            <div class="row">
+                                <label for="wd">Debts to clear</label><input id="wd" type="number" inputmode="decimal" min="0" />
+                            </div>
+                            <div class="row">
+                                <label for="ws">What you spend in a year</label><input id="ws" type="number" inputmode="decimal" min="0" />
+                            </div>
+                            <div class="row">
+                                <label for="wi">Already invested<small>Leave out the home you live in</small></label
+                                ><input id="wi" type="number" inputmode="decimal" min="0" />
+                            </div>
+                            <div class="row">
+                                <label for="wm2">What you can add each month</label
+                                ><input id="wm2" type="number" inputmode="decimal" min="0" />
+                            </div>
+                            <p class="src">
+                                <span id="wsm">Sample numbers. Replace them with your own. </span>In US dollars, like the calculator.
+                                Amounts stay in this browser.
+                            </p>
+                        </div>
+                        <div aria-live="polite">
+                            <p class="vd" id="wv"></p>
+                            <p id="wx"></p>
+                            <h3>Where the new money goes</h3>
+                            <div class="mix" id="wm" aria-hidden="true"></div>
+                            <div class="stats" id="wl"></div>
+                            <h3>From there to $1 million</h3>
+                            <div class="tiles" id="wn"></div>
+                            <p class="src" id="wq"></p>
+                        </div>
+                    </div>
+                </section>
+                <section class="card">
+                    <h2>The first year, one job at a time</h2>
+                    <ul class="tiles">
+                        <li>
+                            <h3>Week 1</h3>
+                            <p>Park all of it somewhere dull and safe.</p>
+                            <p>Put the tax in a separate account. It was never yours.</p>
+                            <p>Keep the news to yourself for now.</p>
+                        </li>
+                        <li>
+                            <h3>Months 1 to 3</h3>
+                            <p>Clear credit cards and other expensive debt.</p>
+                            <p>Fill a cash buffer of about six months of spending.</p>
+                            <p>Turn down every deal that needs an answer this week.</p>
+                        </li>
+                        <li>
+                            <h3>Months 3 to 6</h3>
+                            <p>Write one page: what the money is for, and by when.</p>
+                            <p>Pick a mix you could hold through a 50% fall in its riskiest part.</p>
+                            <p>Pay for an hour of independent advice if tax or family is involved.</p>
+                        </li>
+                        <li>
+                            <h3>Months 6 to 12</h3>
+                            <p>Invest to the plan, all at once or in fixed monthly parts.</p>
+                            <p>Keep adding from your salary. The lump sum is a head start, not a finish line.</p>
+                            <p>Set aside a small sum to enjoy, and stop there.</p>
+                        </li>
+                    </ul>
+                    <p class="src">
+                        The full version is in the
+                        <a
+                            href="https://github.com/sliday/100K-1M-in-10Y/blob/main/chapters/windfall.md"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            >Windfall chapter</a
+                        >. Inspired by
+                        <a
+                            href="https://www.bogleheads.org/wiki/Managing_a_windfall"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            >Managing a windfall</a
+                        >
+                        on the Bogleheads wiki. General information, not financial advice.
+                    </p>
+                </section>
+            </div>
+            <div class="view" id="v-shares" hidden>
+                <section class="card" id="portfolio">
+                    <h2>What your shares say about you</h2>
+                    <p class="lead">
+                        Add what you own to see which lifestyle your money backs. Then choose how much to move, and where. For your overall
+                        mix of funds, crypto and bonds, use the <a href="index.html">main calculator</a>.
+                    </p>
+                    <p id="gapline"></p>
+                    <div class="split">
+                        <div>
+                            <h3>What you own</h3>
+                            <div id="holds"></div>
+                            <div class="add">
+                                <select id="pick" aria-label="Choose a holding to add"></select
+                                ><button id="addh">Add</button>
+                            </div>
+                            <button id="clr">Clear all</button>
+                            <p class="src">
+                                <span id="smp">Sample portfolio. Clear it and enter your own. </span>Use one currency throughout. Amounts
+                                stay in this browser.
+                            </p>
+                        </div>
+                        <div>
+                            <h3>Where it sits now</h3>
+                            <div class="mix" id="mix" aria-hidden="true"></div>
+                            <div class="stats" id="lab"></div>
+                            <div class="ctl">
+                                <label for="mv">Move <span id="mvl"></span> of old-side money</label
+                                ><input type="range" id="mv" min="0" max="100" step="5" />
+                            </div>
+                            <div class="ctl">
+                                <label for="to">Move it to</label
+                                ><select id="to">
+                                    <option value="index">Index funds</option>
+                                    <option value="new">New-side companies I own</option>
+                                    <option value="half">Half to each</option>
+                                </select>
+                            </div>
+                            <h3>Changes to make</h3>
+                            <div id="chg" aria-live="polite"></div>
+                            <ul class="src" id="chk"></ul>
+                        </div>
+                    </div>
+                    <h3>Is nobody targeting the new rich?</h3>
+                    <p>
+                        That is the claim in the post. The company map says otherwise: 27 S&amp;P 500 companies sell to them and 10 more
+                        sell to both. But only <b>10 of the 27</b> do it with their main business.
+                    </p>
+                    <p>
+                        The source finds no gym chain, weights maker or sauna-first company in the index. For an investor that has two
+                        readings: an open market, or one still too small or too private to show up in large listed companies.
+                    </p>
+                    <p>
+                        <b>Read before trading.</b> Who a company sells to says nothing about whether its shares are cheap or will rise.
+                        This calculator does the arithmetic for a target you choose. It does not recommend any share, and it is not
+                        financial advice. The next section checks the same holdings against an AI scenario. Tax and trading costs are not
+                        included.
+                    </p>
+                </section>
+
+                <section class="card" id="ai">
+                    <h2>What if AI agents replace apps?</h2>
+                    <p class="lead">
+                        Investor @naval predicts that AI will do the work apps do today. Some companies disappear, some turn into plumbing
+                        behind the AI, some survive. Here is the S&amp;P 500 sorted that way, next to the holdings you entered above.<span
+                            id="smp2"
+                        >
+                            Right now that is the sample portfolio.</span
+                        >
+                    </p>
+                    <div id="bks"></div>
+                    <div class="split panel">
+                        <div>
+                            <h3>Test your portfolio</h3>
+                            <div class="ctl">
+                                <label for="d0">"Wiped out" shares fall by <span id="d0l"></span></label
+                                ><input type="range" id="d0" min="0" max="100" step="5" />
+                            </div>
+                            <div class="ctl">
+                                <label for="d1">"Becomes an API" shares fall by <span id="d1l"></span></label
+                                ><input type="range" id="d1" min="0" max="100" step="5" />
+                            </div>
+                            <p class="src">
+                                The starting values are examples. The post gives no numbers. All other holdings stay flat in this test.
+                            </p>
+                        </div>
+                        <div class="stats" id="loss" aria-live="polite"></div>
+                    </div>
+                    <h3>What this means for rebalancing</h3>
+                    <div class="split">
+                        <p>
+                            <b>The new side is more exposed</b>6 of its 27 companies could be hurt by the prediction, against 5 of 39 on the
+                            old side. Wine, hotels and food are not apps. Moving money from old-side to new-side companies adds this risk.
+                        </p>
+                        <p>
+                            <b>Counting companies misleads</b>17 companies are marked as wiped out, 3.4% of the list. By market value they
+                            are only 1.2%.
+                        </p>
+                        <p>
+                            <b>The larger question is three companies</b>Apple, Microsoft and Alphabet make up 17.7% of the value. "The
+                            operating system goes invisible" could mean lost control, or a stronger grip as the layer AI runs on. The post
+                            does not say.
+                        </p>
+                        <p>
+                            <b>"Not addressed" does not mean safe</b>It means the prediction says nothing about them. Nvidia sits there,
+                            though it depends heavily on AI spending.
+                        </p>
+                        <p>
+                            <b>Some labels are debatable</b>Booking is marked as wiped out because the post names Kayak, which Booking owns.
+                            But Booking also holds direct contracts with hotels, closer to the marketplaces said to survive.
+                        </p>
+                        <p>
+                            <b>It is a forecast, not a fact</b>One investor's short post, with no dates or evidence. Use it to spot
+                            concentration, not as a signal to trade.
+                        </p>
+                    </div>
+                    <p class="src">
+                        Prediction: @naval on X, 25 December 2026. Sorting and market values: @veryayskiy, who used Claude to sort the
+                        companies and calls many of them judgement calls. Only some company names were published. Holdings marked * were
+                        placed here by applying the post's wording, such as banks and brokers becoming APIs. Index funds are split like the
+                        S&amp;P 500, which only fits US large-company funds.
+                    </p>
+                </section>
+            </div>
+            <div class="view" id="v-buying" hidden>
+                <section class="card" id="check">
+                    <h2>Run the purchase through three questions</h2>
+                    <div class="split">
+                        <div>
+                            <div class="pre" id="pre"></div>
+                            <p class="src">Sample answers. Change them to match your case.</p>
+                            <div id="qs"></div>
+                        </div>
+                        <div class="panel" id="out" aria-live="polite">
+                            <strong class="vd"></strong>
+                            <p></p>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="card" id="make">
+                    <h2>Make it or pay for it?</h2>
+                    <p class="lead">
+                        Paying gets you what every other buyer gets. Making it takes longer, but you learn and it is yours. Your time still
+                        has a price, so count it.
+                    </p>
+                    <div class="split">
+                        <div>
+                            <div class="row">
+                                <label for="kp">Price if you pay someone</label><input id="kp" type="number" inputmode="decimal" min="0" />
+                            </div>
+                            <div class="row">
+                                <label for="kh">Hours to make it yourself</label><input id="kh" type="number" inputmode="decimal" min="0" />
+                            </div>
+                            <div class="row">
+                                <label for="kr">What an hour of your time is worth</label
+                                ><input id="kr" type="number" inputmode="decimal" min="0" />
+                            </div>
+                            <div class="row">
+                                <span id="k0">Will you learn something you want to know?</span
+                                ><span class="yn" role="group" aria-labelledby="k0"
+                                    ><button id="kl1" data-k="l" data-v="1">Yes</button
+                                    ><button id="kl0" data-k="l" data-v="0">No</button></span
+                                >
+                            </div>
+                            <div class="row">
+                                <span id="k1">Will yours differ from what money buys?</span
+                                ><span class="yn" role="group" aria-labelledby="k1"
+                                    ><button id="ku1" data-k="u" data-v="1">Yes</button
+                                    ><button id="ku0" data-k="u" data-v="0">No</button></span
+                                >
+                            </div>
+                            <p class="src">Sample numbers. Change them to match your case.</p>
+                        </div>
+                        <div class="panel" aria-live="polite">
+                            <p class="vd" id="kv"></p>
+                            <p id="kx"></p>
+                        </div>
+                    </div>
+                    <p class="src">
+                        From an exchange on X between @levelsio, who argues that months of work teach you and set you apart, and
+                        @kendalldevdiary, who points out that those months are worth far more than $1,000.
+                    </p>
+                </section>
+            </div>
+        </main>
+
+        <script src="assets/rich.js"></script>
+    </body>
+</html>
